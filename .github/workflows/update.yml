@@ -1,0 +1,44 @@
+# Written by Claude, Anthropic's AI model. See Fork/README.md.
+#
+# Once a day, looks for a new official version by MnFeN. If there is one, it is merged into
+# the testing branch, together with this fork's changes, and built as a testing version.
+# It reaches everyone only when testing is merged into main.
+name: Take over official update
+
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write # start release.yml
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: testing
+          fetch-depth: 0
+      - run: |
+          git fetch https://github.com/MnFeN/Triggernometry new
+          version() { git show "$1:Source/BuildVersion.cs" | sed -n 's/.*Value = "\(.*\)".*/\1/p'; }
+          new=$(version FETCH_HEAD)
+          if [ "$new" = "$(version HEAD)" ]; then
+            echo "No new official version, still $new."
+            exit 0
+          fi
+
+          git push origin FETCH_HEAD:refs/heads/new # an exact copy of the official code
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git merge FETCH_HEAD -m "Official version $new"; then
+            echo "::error::Official version $new changed code next to a line of this fork: $(git diff --name-only --diff-filter=U | xargs). See Fork/README.md."
+            exit 1
+          fi
+          git push origin testing
+          gh workflow run release.yml --ref testing

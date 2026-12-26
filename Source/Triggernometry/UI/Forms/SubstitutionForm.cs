@@ -19,6 +19,7 @@ namespace Triggernometry.UI.Forms
         public SubstitutionForm()
         {
             InitializeComponent();
+            AddRegexOption(); // Fork
             RestoredSavedDimensions();
             Shown += SubstitutionForm_Shown;
         }

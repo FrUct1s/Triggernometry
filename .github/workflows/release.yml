@@ -1,0 +1,74 @@
+# Written by Claude, Anthropic's AI model. See Fork/README.md.
+#
+# When the version or the changelog changes, builds and tests that version if it is new:
+#
+# - on the testing branch: as a pre-release. The plugin doesn't offer it as an update.
+# - on the main branch: for everyone. If that version was a testing version before,
+#   exactly that tested build becomes the release. Nothing is built again.
+name: Release
+
+on:
+  push:
+    branches: [main, testing]
+    paths: [Source/BuildVersion.cs, Fork/version.txt, Fork/changelog.md]
+  workflow_dispatch:
+
+permissions:
+  contents: write # create the release
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # with the tags, to compare with the testing version
+
+      - name: Decide what to do
+        id: plan
+        run: |
+          tag="v$(python Fork/build.py --version | tr -d '\r')"
+          state=$(gh release view "$tag" --json isPrerelease --jq .isPrerelease 2> /dev/null || echo none)
+
+          if [ "$state" = none ]; then
+            action=build
+          elif [ "$state" = true ] && [ "$GITHUB_REF_NAME" = main ]; then
+            if ! git diff --quiet "$tag" HEAD -- Source Translations Fork/Code Fork/Translations; then
+              echo "::error::The code changed since testing version $tag. Raise Fork/version.txt first."
+              exit 1
+            fi
+            action=promote
+          else
+            action=nothing
+          fi
+
+          echo "$tag: $action"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "action=$action" >> "$GITHUB_OUTPUT"
+
+      - uses: microsoft/setup-msbuild@v2
+        if: steps.plan.outputs.action == 'build'
+
+      - name: Build and publish
+        if: steps.plan.outputs.action == 'build'
+        env:
+          TAG: ${{ steps.plan.outputs.tag }}
+          KIND: ${{ github.ref_name == 'main' && '--latest' || '--prerelease' }}
+        run: |
+          python Fork/build.py
+          powershell -STA -ExecutionPolicy Bypass -File Fork/test/run.ps1
+          gh release create "$TAG" "$KIND" --target "$GITHUB_SHA" --title "$TAG" --notes-file Fork/changelog.md \
+            Fork/out/Triggernometry.dll Fork/out/zh-CN.triglations.xml Fork/out/UpdateManifest.xml
+
+      - name: Turn the testing version into the release
+        if: steps.plan.outputs.action == 'promote'
+        env:
+          TAG: ${{ steps.plan.outputs.tag }}
+        run: gh release edit "$TAG" --prerelease=false --latest --notes-file Fork/changelog.md
