@@ -4,6 +4,8 @@ title: Triggernometry, FrUct1s' fork with regex substitutions (ACT plugin)
 description: ACT plugin for Final Fantasy XIV (FFXIV). A fork of MnFeN's Triggernometry with regular expressions in substitutions, a sortable list and a language that stays. Not a Dalamud plugin.
 plugins:
   - jekyll-sitemap # a list of pages for search engines
+readme_index:
+  enabled: false # otherwise the page is listed a second time, under /.github/
 include: [.github]
 exclude: [Source, Repositories, Translations, lib, Fork, readme.md, TODO.md, LICENSE, .github/workflows]
 defaults:
