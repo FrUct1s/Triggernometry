@@ -24,6 +24,7 @@ namespace Triggernometry.Core
             Config.UpdateNotifications = Configuration.UpdateNotificationsEnum.Yes;
             Config.UpdateCheckMethod = Configuration.UpdateCheckMethodEnum.External;
             Config.UpdateExternalChannelUrl = UpdateRemotePathCN + "UpdateManifest.xml";
+            UseForkUpdates(); // Fork
             var apis = (List<Configuration.APIUsage>)Config?.GetType()?.GetProperty("_APIUsages", BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(Config);
             var utilities = apis?.FirstOrDefault(a => a.Name == "Triggernometry.Utilities");
             if (utilities != null)

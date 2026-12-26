@@ -323,7 +323,7 @@ namespace Triggernometry.Core
 
         public List<Substitution> Substitutions { get; set; } = new List<Substitution>();
 
-        public class Substitution : IComparable
+        public partial class Substitution : IComparable // Fork
         {
 
             [Flags]
@@ -346,6 +346,7 @@ namespace Triggernometry.Core
 
             public string Replace(string input)
             {
+                if (!Enabled || IsRegex) return ReplaceExtended(input); // Fork
                 return input.Replace(SearchFor, ReplaceWith);
             }
 

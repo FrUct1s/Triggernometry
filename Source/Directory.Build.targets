@@ -1,0 +1,15 @@
+<!-- FrUct1s' fork: adds Fork/Code to the official project without editing its project files. -->
+<Project>
+  <PropertyGroup>
+    <ForkDir>$(MSBuildThisFileDirectory)..\Fork\</ForkDir>
+    <!-- Set by Fork/build.py, so that the official BuildVersion.cs stays as it is. -->
+    <ForkBuildVersionFile Condition="'$(ForkBuildVersionFile)' == '' And Exists('$(ForkDir)obj\BuildVersion.cs')">$(ForkDir)obj\BuildVersion.cs</ForkBuildVersionFile>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(ForkBuildVersionFile)' != '' And '$(MSBuildProjectName)' != 'TriggernometryScripting'">
+    <Compile Remove="..\BuildVersion.cs" />
+    <Compile Include="$(ForkBuildVersionFile)" Link="Properties\BuildVersion.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'TriggernometryPlugin'">
+    <Compile Include="$(ForkDir)Code\**\*.cs" LinkBase="Fork" />
+  </ItemGroup>
+</Project>

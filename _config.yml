@@ -1,0 +1,13 @@
+# Written by Claude, Anthropic's AI model. See Fork/README.md.
+# Settings for https://fruct1s.github.io/Triggernometry/, which GitHub builds from .github/README.md.
+title: Triggernometry, FrUct1s' fork with regex substitutions (ACT plugin)
+description: ACT plugin for Final Fantasy XIV (FFXIV). A fork of MnFeN's Triggernometry with regular expressions in substitutions, a sortable list and a language that stays. Not a Dalamud plugin.
+plugins:
+  - jekyll-sitemap # a list of pages for search engines
+include: [.github]
+exclude: [Source, Repositories, Translations, lib, Fork, readme.md, TODO.md, LICENSE, .github/workflows]
+defaults:
+  - scope:
+      path: .github/README.md
+    values:
+      permalink: /

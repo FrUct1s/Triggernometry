@@ -30,6 +30,7 @@ namespace Triggernometry.UI.Forms
         public ConfigurationForm2()
         {
             InitializeComponent();
+            ExtendSubstitutionList(); // Fork
             foreach (Control c in pnlMenu.Controls)
             {
                 if (c is MenuButton)
@@ -131,6 +132,7 @@ namespace Triggernometry.UI.Forms
             }).ToList();
             subs.Sort();
             dgvSubstitutions.RowCount = cfg.Substitutions.Count;
+            LoadExtendedSubstitutions(cfg); // Fork
             cbxAutosaveConfig.Checked = cfg.AutosaveEnabled;
             nudAutosaveMinutes.Value = cfg.AutosaveInterval;
             txtEndpoint.Text = cfg.HttpEndpoint;

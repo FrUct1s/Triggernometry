@@ -222,6 +222,7 @@ namespace Triggernometry.Core
                     FilteredAddToLog(DebugLevelEnum.Info, I18n.Translate("internal/Plugin/verchecknew",
                         "Version check: A new version {0} is available to replace current version {1}", remoteVersion, localVersion));
 
+                    if (AskBeforeUpdate(um, manifestUrl, localVersion)) return; // Fork
                     if (forceAutoUpdate || Config.UpdateNotifications == Configuration.UpdateNotificationsEnum.Yes)
                     {
                         UpdatePluginExternal(um, localVersion);

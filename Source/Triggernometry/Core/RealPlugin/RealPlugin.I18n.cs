@@ -40,6 +40,7 @@ namespace Triggernometry.Core
                     {
                         Config.Language = I18n.CurrentLanguage.LanguageName;
                     }
+                    RememberLanguage(); // Fork
                 }
             }
             else

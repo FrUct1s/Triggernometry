@@ -318,7 +318,7 @@ namespace Triggernometry.Core
                     ChangeLanguage(cfg.Language);
                 }
                 */
-                ChangeLanguage("简体中文 (zh-CN)");
+                RestoreLanguage(); // Fork: was ChangeLanguage("简体中文 (zh-CN)");
                 // end
                 HandleVersionUpdate();
                 FixDuplicateFolderReferences(null, Config, null);

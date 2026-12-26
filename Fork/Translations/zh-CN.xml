@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of this fork. Added to Translations/zh-CN.triglations.xml when building. -->
+<Translations>
+  <TranslationEntry Key="ConfigurationForm2/btnSubSave" Translation="保存" />
+  <TranslationEntry Key="ConfigurationForm2/colSubEnabled" Translation="启用" />
+  <TranslationEntry Key="ConfigurationForm2/colSubRegex" Translation="正则" />
+  <TranslationEntry Key="internal/ConfigurationForm/subsfilterhint" Translation="点击筛选：全部 / 仅已勾选 / 仅未勾选" />
+  <TranslationEntry Key="internal/ConfigurationForm/subsscopefilterhint" Translation="点击选择要显示的范围" />
+  <TranslationEntry Key="SubstitutionForm/chkIsRegex" Translation="将搜索内容视为正则表达式" />
+  <TranslationEntry Key="internal/Plugin/forkupdate" Translation="Triggernometry（FrUct1s 分支）：有新版本 {1}，当前版本为 {0}。现在安装吗？" />
+  <TranslationEntry Key="internal/Plugin/forkreplace" Translation="{2} 提供了另一个 Triggernometry 版本（{1}）。安装后会替换 FrUct1s 分支（{0}）。仍要安装吗？" />
+</Translations>
