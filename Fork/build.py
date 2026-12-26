@@ -3,7 +3,7 @@
 
 Builds this fork into Fork/out: Triggernometry.dll, zh-CN.triglations.xml and UpdateManifest.xml.
 
-  python Fork/build.py            Windows, with MSBuild from Visual Studio (or its Build Tools) in PATH
+  python Fork/build.py            Windows, with .NET 9 or newer and MSBuild from Visual Studio (or its Build Tools) in PATH
   python Fork/build.py --version  only prints the version
 
 Version: the official one with the last number times 100 plus Fork/version.txt.
@@ -63,7 +63,9 @@ def main():
 
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
-    shutil.copy(PROJECT.parent / "bin" / "Release" / "Triggernometry.dll", OUT)
+    # MnFeN's ExecuteCommand callbacks are only in the official DLL, not in the public source code.
+    subprocess.run(["dotnet", "run", "--project", str(FORK / "ExecuteCommand"), "--", str(FORK / "ExecuteCommand" / "official.dll"),
+                    str(PROJECT.parent / "bin" / "Release" / "Triggernometry.dll"), str(OUT / "Triggernometry.dll")], check=True)
     merge_translation(OUT / "zh-CN.triglations.xml")
     url = f"{DOWNLOADS}/v{version}"
     # The plugin reads this from the latest release to see whether there is a new version.

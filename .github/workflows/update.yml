@@ -40,5 +40,16 @@ jobs:
             echo "::error::Official version $new changed code next to a line of this fork: $(git diff --name-only --diff-filter=U | xargs). See Fork/README.md."
             exit 1
           fi
+
+          # The ExecuteCommand callbacks are only in the official DLL. If it can't be fetched, the build uses the last one.
+          url=$(git show HEAD:Source/Triggernometry/Core/RealPlugin/RealPlugin.CN.cs | sed -n 's/.*UpdateRemotePathCN = "\(.*\)".*/\1/p')
+          if curl -fsSL --retry 3 -o /tmp/official.dll "${url}Triggernometry.dll" && [ "$(head -c 2 /tmp/official.dll)" = MZ ]; then
+            cp /tmp/official.dll Fork/ExecuteCommand/official.dll
+            git add Fork/ExecuteCommand/official.dll
+            git diff --cached --quiet || git commit -m "Official DLL for ExecuteCommand"
+          else
+            echo "::warning::Couldn't download the official DLL. ExecuteCommand stays as it was."
+          fi
+
           git push origin testing
           gh workflow run release.yml --ref testing

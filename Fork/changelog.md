@@ -6,4 +6,4 @@ First version of this fork, based on MnFeN's official 2.4.3.1. An ACT plugin, no
 - The chosen language stays after a restart
 - Asks before installing updates, and gets them from this fork
 
-Not included: the `ExecuteCommand` callbacks for PostNamazu, because their source code isn't public.
+The `ExecuteCommand` callbacks for PostNamazu are included, copied unchanged from MnFeN's official DLL.

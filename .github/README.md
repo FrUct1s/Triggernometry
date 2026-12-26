@@ -27,7 +27,7 @@ The rest works as in MnFeN's version, and your triggers and settings are kept.
 
 The first five are also offered to MnFeN, as pull requests [3](https://github.com/MnFeN/Triggernometry/pull/3) and [4](https://github.com/MnFeN/Triggernometry/pull/4).
 
-**One thing is missing:** MnFeN's download has a part whose source code isn't public, the callbacks around `ExecuteCommand` for PostNamazu. This fork is built from the public source code, so triggers that use them don't work here.
+The `ExecuteCommand` callbacks for PostNamazu work here too. Their source code isn't public, so they are copied unchanged from MnFeN's official DLL.
 
 ### Regular expressions in substitutions
 
@@ -48,7 +48,7 @@ Substitutions replace text before it is spoken or used in a trigger, for example
 
 ## Install
 
-1. Download `Triggernometry.dll` and `zh-CN.triglations.xml` from the [releases](https://github.com/FrUct1s/Triggernometry/releases).
+1. Download `Triggernometry.dll` and `zh-CN.triglations.xml` from the [latest release](https://github.com/FrUct1s/Triggernometry/releases/latest).
 2. Close ACT. If you already have Triggernometry, make a copy of your `Triggernometry.dll` and of `%APPDATA%\Advanced Combat Tracker\Config\Triggernometry.config.xml`.
 3. Put both files where your `Triggernometry.dll` is. If you don't have it yet, put them in a folder of your choice, start ACT and add the DLL under **Plugins**, **Plugin Listing**, **Browse...**, **Add/Enable Plugin**.
 4. Start ACT.

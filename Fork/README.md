@@ -8,6 +8,7 @@ Everything of this fork is in files that the official version doesn't have:
 |---|---|
 | `Fork/Code` | the code, as additions to the official classes |
 | `Fork/Translations` | Chinese texts, added to the official file when building |
+| `Fork/ExecuteCommand` | adds MnFeN's `ExecuteCommand` callbacks when building, see below |
 | `Fork/version.txt`, `Fork/changelog.md` | the fork's own number and the text of the next release |
 | `Fork/build.py`, `Fork/test` | builds the plugin, and tries out all changes without ACT |
 | `Source/Directory.Build.targets` | makes the official project include `Fork/Code` |
@@ -28,6 +29,12 @@ The official files only have these lines, each marked with `// Fork`:
 | `Core/RealPlugin/RealPlugin.Update.cs` | `AskBeforeUpdate` | asks instead of installing |
 
 `git grep "// Fork" Source` lists them.
+
+## ExecuteCommand
+
+MnFeN's callbacks around `ExecuteCommand` for PostNamazu are in the official DLL, but not in the public source code. `Fork/ExecuteCommand` holds that official DLL (`official.dll`) and a small tool that copies the three types unchanged into our build. It stops if they no longer fit our code.
+
+`update.yml` also fetches the newest official DLL. It can appear later than the source code: 2.4.3.0 was still the newest DLL when the source code was at 2.4.3.1.
 
 ## Branches
 
@@ -56,7 +63,7 @@ The version is the official one with the last number times 100 plus `version.txt
 
 ## Build it yourself
 
-Windows with Python and Visual Studio or its Build Tools, in a developer prompt:
+Windows with Python, .NET 9 or newer and Visual Studio or its Build Tools, in a developer prompt:
 
 ```
 python Fork/build.py
