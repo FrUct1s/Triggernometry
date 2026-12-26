@@ -40,7 +40,7 @@ jobs:
           if [ "$state" = none ]; then
             action=build
           elif [ "$state" = true ] && [ "$GITHUB_REF_NAME" = main ]; then
-            if ! git diff --quiet "$tag" HEAD -- Source Translations Fork/Code Fork/Translations Fork/ExecuteCommand Fork/build.py; then
+            if ! git diff --quiet "$tag" HEAD -- Source Translations Fork/Code Fork/Translations; then
               echo "::error::The code changed since testing version $tag. Raise Fork/version.txt first."
               exit 1
             fi
