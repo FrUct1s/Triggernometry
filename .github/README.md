@@ -4,6 +4,10 @@
 
 <h1 align="center">Triggernometry, FrUct1s' fork</h1>
 
+<p align="center">
+  <a href="https://github.com/FrUct1s/Triggernometry/releases"><img src="https://img.shields.io/github/downloads/FrUct1s/Triggernometry/Triggernometry.dll?label=downloads" alt="Number of downloads"></a>
+</p>
+
 A version of [MnFeN's Triggernometry](https://github.com/MnFeN/Triggernometry) with regular expressions in substitutions, a better substitution list and a language setting that stays.
 
 > **This is an ACT plugin, not a Dalamud plugin.** It runs in [Advanced Combat Tracker](https://advancedcombattracker.com/), next to the game. It can't be installed with XIVLauncher's plugin installer.
