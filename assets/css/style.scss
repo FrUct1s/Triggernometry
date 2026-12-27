@@ -1,0 +1,45 @@
+---
+---
+// Written by Claude, Anthropic's AI model. See Fork/README.md.
+// Look of the website that GitHub builds from README.md: the standard theme, then dark colors on top.
+@import "{{ site.theme }}";
+
+// Always dark, also for visitors whose system is light. The base is GitHub's own dark mode.
+:root { color-scheme: dark; }
+body, .markdown-body { color: #d6dde6; background-color: #0d1117; }
+.markdown-body {
+  a { color: #58a6ff; font-weight: 600; text-underline-offset: 3px; }
+  a:hover, a:focus-visible { color: #a5d0ff; text-decoration: underline; }
+  // Key words are golden like the check mark; inside a link they keep the link's color.
+  strong { color: #f0c651; }
+  a strong, strong a { color: #58a6ff; }
+  a:hover strong, strong a:hover { color: #a5d0ff; }
+
+  h1, h2, h3 { color: #ffffff; }
+  h1 { border-bottom: 0; }
+  h2 { color: #8ecbff; border-bottom: 1px solid #3d444d; }
+  h3 { color: #c9a6ff; }
+  hr { height: 1px; background-color: #3d444d; }
+
+  blockquote { color: #9198a1; border-left-color: #3d444d; }
+  .box { padding: 8px 16px; color: #d6dde6; border-left: 4px solid var(--c); background-color: #151b23; border-radius: 0 6px 6px 0; }
+  .box-title { margin-bottom: 4px; color: var(--c); font-weight: 600; }
+  .note { --c: #4493f8; }
+  .tip { --c: #3fb950; }
+  .important { --c: #ab7df8; }
+  .warning { --c: #d29922; }
+
+  // The theme puts a white box behind pictures and tables.
+  img { background-color: transparent; }
+  table tr { background-color: #0d1117; border-top-color: #3d444d; }
+  table tr:nth-child(2n) { background-color: #151b23; }
+  table th, table td { border-color: #3d444d; }
+  table th { color: #ffffff; background-color: #1c2430; }
+  code, tt { color: #7ee2a8; background-color: #1b232d; }
+  .highlight { background: transparent; }
+  // Long addresses wrap, so they aren't cut off on a phone.
+  .highlight pre, pre { color: #7ee2a8; background-color: #151b23; border: 1px solid #3d444d; white-space: pre-wrap; overflow-wrap: anywhere; }
+  pre code { background: transparent; white-space: pre-wrap; overflow-wrap: anywhere; }
+  // Keeps the plugin icons visible in narrow tables on a phone.
+  td:first-child > img[width="64"] { min-width: 40px; }
+}

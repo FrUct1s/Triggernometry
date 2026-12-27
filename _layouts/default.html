@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+{%- comment -%} Written by Claude, Anthropic's AI model. See Fork/README.md.
+Page around the README text on the website. Turns GitHub's colored boxes ("> [!NOTE]") into boxes here too,
+because the website builder doesn't know them. {%- endcomment -%}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.github.build_revision }}">
+</head>
+<body>
+<main class="container-lg px-3 my-5 markdown-body">
+{%- assign text = content -%}
+{%- assign kinds = "Note,Tip,Important,Warning" | split: "," -%}
+{%- for kind in kinds -%}
+  {%- assign mark = kind | upcase | prepend: "[!" | append: "]" -%}
+  {%- capture old -%}<blockquote>
+  <p>{{ mark }}{%- endcapture -%}
+  {%- capture new -%}<blockquote class="box {{ kind | downcase }}">
+  <p class="box-title">{{ kind }}</p>
+  <p>{%- endcapture -%}
+  {%- assign text = text | replace: old, new -%}
+{%- endfor -%}
+{{ text }}
+</main>
+</body>
+</html>
