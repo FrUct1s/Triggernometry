@@ -8,6 +8,7 @@
   <img src="https://img.shields.io/badge/game-Final_Fantasy_XIV-1f6feb" alt="game: Final Fantasy XIV">
   <img src="https://img.shields.io/badge/plugin_for-ACT-e36209" alt="plugin for: ACT">
   <a href="https://github.com/FrUct1s/Triggernometry/releases"><img src="https://img.shields.io/github/downloads/FrUct1s/Triggernometry/Triggernometry.dll?label=downloads&color=2ea44f&displayAssetName=false" alt="Number of downloads"></a>
+  <a href="https://discord.com/users/73709835916414976"><img src="https://img.shields.io/badge/Discord-fruct1s-5865F2?logo=discord&logoColor=white" alt="Discord: fruct1s"></a>
 </p>
 
 <p align="center"><img src="https://raw.githubusercontent.com/FrUct1s/Triggernometry/main/Fork/images/rainbow-line.svg" width="100%" height="4" alt=""></p>
