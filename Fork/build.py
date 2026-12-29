@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Written by Claude, Anthropic's AI model. See Fork/README.md.
+"""AI declaration: Copilot. Claude (Anthropic) writes, FrUct1s plans, reviews and tests. See Fork/README.md.
 
 Builds this fork into Fork/out: Triggernometry.dll, zh-CN.triglations.xml and UpdateManifest.xml.
 

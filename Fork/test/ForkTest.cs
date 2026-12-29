@@ -1,4 +1,4 @@
-// Written by Claude, Anthropic's AI model. See Fork/README.md.
+// AI declaration: Copilot. Claude (Anthropic) writes, FrUct1s plans, reviews and tests. See Fork/README.md.
 //
 // Starts the built plugin without ACT, with an empty configuration, and uses everything this fork changes.
 // Writes pictures of the windows to Fork/out/test. Compiled by Windows PowerShell, so only C# 5.
