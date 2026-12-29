@@ -1,5 +1,3 @@
-// AI declaration: Copilot. Claude (Anthropic) writes, FrUct1s plans, reviews and tests. See Fork/README.md.
-//
 // Copies MnFeN's ExecuteCommand callbacks, whose source code isn't public, from the official
 // Triggernometry.dll into a Triggernometry.dll built from the public source code.
 //

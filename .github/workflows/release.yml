@@ -1,5 +1,3 @@
-# AI declaration: Copilot. Claude (Anthropic) writes, FrUct1s plans, reviews and tests. See Fork/README.md.
-#
 # When the version or the changelog changes, builds and tests that version if it is new:
 #
 # - on the testing branch: as a pre-release. The plugin doesn't offer it as an update.
