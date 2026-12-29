@@ -1,6 +1,6 @@
 # How this fork is kept apart from the official code
 
-AI declaration: Copilot. Claude (Anthropic) writes, FrUct1s plans, reviews and tests.
+AI (Copilot): Claude helps with the code + images and FrUct1s plans, reviews and tests.
 
 Everything of this fork is in files that the official version doesn't have:
 
