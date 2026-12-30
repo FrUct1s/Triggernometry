@@ -1,6 +1,6 @@
 # How this fork is kept apart from the official code
 
-Written by Claude, Anthropic's AI model.
+AI (Pair): FrUct1s and Claude create the code together. Images/Icons are generated.
 
 Everything of this fork is in files that the official version doesn't have:
 
