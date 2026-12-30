@@ -21,7 +21,7 @@ A version of **[MnFeN's Triggernometry](https://github.com/MnFeN/Triggernometry)
 Triggernometry reacts to what happens in the combat log of Final Fantasy XIV: it can **speak**, **play sounds**, **show pictures and text**, count, calculate and much more. It was made by Paissa Heavy Industries. MnFeN has continued it since 2024, and nearly everything in here is their work.
 
 > [!NOTE]
-> **AI ([Copilot](https://ai-declaration.md/)):** Claude helps with the code + images and **[FrUct1s](https://github.com/FrUct1s)** plans, reviews and tests. This is only about the changes in this fork, not the original Triggernometry.
+> **AI ([Pair](https://ai-declaration.md/)):** **[FrUct1s](https://github.com/FrUct1s)** and Claude create the code together. Images/Icons are generated. This is only about the changes in this fork, not the original Triggernometry.
 
 ## What is different from MnFeN's version
 
