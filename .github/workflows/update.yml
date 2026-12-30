@@ -1,5 +1,3 @@
-# Written by Claude, Anthropic's AI model. See Fork/README.md.
-#
 # Once a day, looks for a new official version by MnFeN. If there is one, it is merged into
 # the testing branch, together with this fork's changes, and built as a testing version.
 # It reaches everyone only when testing is merged into main.

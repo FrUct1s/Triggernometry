@@ -1,5 +1,3 @@
-// Written by Claude, Anthropic's AI model. See Fork/README.md.
-//
 // Copies MnFeN's ExecuteCommand callbacks, whose source code isn't public, from the official
 // Triggernometry.dll into a Triggernometry.dll built from the public source code.
 //

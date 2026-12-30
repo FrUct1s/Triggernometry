@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
-"""Written by Claude, Anthropic's AI model. See Fork/README.md.
-
-Builds this fork into Fork/out: Triggernometry.dll, zh-CN.triglations.xml and UpdateManifest.xml.
+"""Builds this fork into Fork/out: Triggernometry.dll, zh-CN.triglations.xml and UpdateManifest.xml.
 
   python Fork/build.py            Windows, with .NET 9 or newer and MSBuild from Visual Studio (or its Build Tools) in PATH
   python Fork/build.py --version  only prints the version
