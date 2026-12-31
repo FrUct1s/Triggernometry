@@ -12,7 +12,7 @@ Everything of this fork is in files that the official version doesn't have:
 | `Fork/version.txt`, `Fork/changelog.md` | the fork's own number and the text of the next release |
 | `Fork/build.py`, `Fork/test` | builds the plugin, and tries out all changes without ACT |
 | `Source/Directory.Build.targets` | makes the official project include `Fork/Code` |
-| `.github`, `_config.yml` | page, website and automatic builds |
+| `.github` | page, website and automatic builds |
 
 The official files only have these lines, each marked with `// Fork`:
 

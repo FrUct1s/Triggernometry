@@ -1,12 +1,8 @@
-# Settings for https://fruct1s.github.io/Triggernometry/, which GitHub builds from .github/README.md.
+# Settings for https://fruct1s.github.io/Triggernometry/, built from .github/README.md by .github/workflows/website.yml.
 title: Triggernometry, FrUct1s' fork with regex substitutions (ACT plugin)
 description: ACT plugin for Final Fantasy XIV (FFXIV). A fork of MnFeN's Triggernometry with regular expressions in substitutions, a sortable list and a language that stays. Not a Dalamud plugin.
 plugins:
   - jekyll-sitemap # a list of pages for search engines
-readme_index:
-  enabled: false # otherwise the page is listed a second time, under /.github/
-include: [.github]
-exclude: [Source, Repositories, Translations, lib, Fork, readme.md, TODO.md, LICENSE, .github/workflows]
 defaults:
   - scope:
       path: ""
@@ -16,7 +12,3 @@ defaults:
         width: 1280
         height: 640
         alt: "Triggernometry: fork with regex substitutions and a better substitution list"
-  - scope:
-      path: .github/README.md
-    values:
-      permalink: /
