@@ -13,36 +13,48 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/FrUct1s/Triggernometry/main/Fork/images/rainbow-line.svg" width="100%" height="4" alt=""></p>
 
-A version of **[MnFeN's Triggernometry](https://github.com/MnFeN/Triggernometry)** with **regular expressions** in substitutions, a **better substitution list** and a **language setting that stays**.
+My version of **[MnFeN's Triggernometry](https://github.com/MnFeN/Triggernometry)**, with **regular expressions** in substitutions, a **better substitution list** and a **language setting that stays**.
+
+Triggernometry reacts to the combat log of Final Fantasy XIV. It can **speak**, **play sounds**, **show pictures and text** and a lot more. It was made by Paissa Heavy Industries and MnFeN has continued it since 2024. Nearly everything in here is their work.
 
 > [!IMPORTANT]
-> **This is an ACT plugin, not a Dalamud plugin.** It runs in **[Advanced Combat Tracker](https://advancedcombattracker.com/)**, next to the game. It can't be installed with XIVLauncher's plugin installer.
+> **This is a plugin for [ACT](https://advancedcombattracker.com/), not for Dalamud.** You can't install it with XIVLauncher's plugin installer.
 
-Triggernometry reacts to what happens in the combat log of Final Fantasy XIV: it can **speak**, **play sounds**, **show pictures and text**, count, calculate and much more. It was made by Paissa Heavy Industries. MnFeN has continued it since 2024, and nearly everything in here is their work.
+## Install
+
+1. Download `Triggernometry.dll` and `zh-CN.triglations.xml` from the **[latest release](https://github.com/FrUct1s/Triggernometry/releases/latest)**.
+2. Close ACT. If you already have Triggernometry, make a copy of your `Triggernometry.dll` and of `%APPDATA%\Advanced Combat Tracker\Config\Triggernometry.config.xml`.
+3. Put both files where your `Triggernometry.dll` is and start ACT.
+
+**Don't have Triggernometry yet?** Put both files in any folder, start ACT and add the DLL under **Plugins**, **Plugin Listing**, **Browse...**, **Add/Enable Plugin**.
+
+> [!TIP]
+> **If Windows blocks the file,** right-click it, choose **Properties** and tick **Unblock**.
+
+> [!WARNING]
+> **To go back to MnFeN's version,** close ACT and put your old `Triggernometry.dll` back. It doesn't know the new options, so substitutions you turned off are used again and regular expressions count as normal text.
 
 > [!NOTE]
 > **AI ([Pair](https://ai-declaration.md/)):** **[FrUct1s](https://github.com/FrUct1s)** and Claude create the code together. Images/Icons are generated. This is only about the changes in this fork, not the original Triggernometry.
 
 ## What is different from MnFeN's version
 
-| | MnFeN's version | This fork |
+| | MnFeN's version | My version |
 |---|---|---|
 | Substitutions search for | fixed text | fixed text or a **regular expression**, with `$1`, `$2` in the replacement |
 | Turn a substitution off | only by removing it, or all its scopes | **one click** in the list, or the space bar for several |
-| Substitution list | three columns, fixed order | also shows on/off and regex, and can be **sorted and filtered** |
+| Substitution list | three columns, fixed order | also shows on/off and regex, and you can **sort and filter** it |
 | Save substitutions | OK closes the settings | also a **Save button** that leaves them open |
 | Language after a restart | always Chinese | **the one you chose** (Chinese until you choose one) |
-| Updates | installs MnFeN's updates by itself | **asks first**, and gets the updates of this fork |
+| Updates | installs MnFeN's updates by itself | **asks first**, and gets the updates from here |
 
-The rest works as in MnFeN's version, and **your triggers and settings are kept**.
+Everything else works the same, and **you keep your triggers and settings**. The `ExecuteCommand` callbacks for PostNamazu work too. Their source code isn't public, so they are copied unchanged from MnFeN's official DLL.
 
-The first five are also offered to MnFeN, as pull requests **[3](https://github.com/MnFeN/Triggernometry/pull/3)** and **[4](https://github.com/MnFeN/Triggernometry/pull/4)**.
-
-The `ExecuteCommand` callbacks for PostNamazu work here too. Their source code isn't public, so they are copied unchanged from MnFeN's official DLL.
+I also offered the first five to MnFeN, in pull requests **[3](https://github.com/MnFeN/Triggernometry/pull/3)** and **[4](https://github.com/MnFeN/Triggernometry/pull/4)**.
 
 ### Regular expressions in substitutions
 
-Substitutions replace text before it is spoken or used in a trigger, for example names or abbreviations. With a regular expression, **one entry does the work of many**: `\bP(\d+)\b` with `phase $1` turns "P1", "P2" and "P3" into "phase 1", "phase 2" and "phase 3".
+Substitutions replace text before it is spoken or used in a trigger, for example names or abbreviations. With a regular expression you only need **one entry instead of many**: `\bP(\d+)\b` with `phase $1` turns "P1", "P2" and "P3" into "phase 1", "phase 2" and "phase 3".
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/FrUct1s/Triggernometry/main/Fork/images/list.png" width="620" alt="The substitution list with columns for on/off and regex, filtered to regex entries and sorted">
@@ -51,24 +63,11 @@ Substitutions replace text before it is spoken or used in a trigger, for example
   <img src="https://raw.githubusercontent.com/FrUct1s/Triggernometry/main/Fork/images/edit.png" width="480" alt="Editing a substitution, with a check box for regular expressions">
 </p>
 
-- **On** and **Regex:** click a check box to change it. Click the column title to show only ticked entries, then only unticked ones, then all.
-- **Search for** and **Replace with:** click the column title to sort. This only changes what you see, not the order in which entries are applied.
-- **Scope:** click the column title to choose which scopes are shown.
-- A small button in the column title shows that a filter or sorting is active. Click it to remove it.
-- An invalid regular expression can't be saved. One that takes too long is stopped, and the text stays as it was.
-
-## Install
-
-1. Download `Triggernometry.dll` and `zh-CN.triglations.xml` from the **[latest release](https://github.com/FrUct1s/Triggernometry/releases/latest)**.
-2. Close ACT. If you already have Triggernometry, make a copy of your `Triggernometry.dll` and of `%APPDATA%\Advanced Combat Tracker\Config\Triggernometry.config.xml`.
-3. Put both files where your `Triggernometry.dll` is. If you don't have it yet, put them in a folder of your choice, start ACT and add the DLL under **Plugins**, **Plugin Listing**, **Browse...**, **Add/Enable Plugin**.
-4. Start ACT.
-
-> [!TIP]
-> **If Windows blocks the file,** right-click it, choose **Properties** and tick **Unblock**.
-
-> [!WARNING]
-> **To go back to MnFeN's version,** close ACT and put your old `Triggernometry.dll` back. That version ignores the new options: it applies turned off substitutions again and treats regular expressions as fixed text.
+- **On** and **Regex:** click a check box to change it. Click the column title to only show ticked entries, then only unticked ones, then all.
+- **Search for** and **Replace with:** click the column title to sort. This only changes what you see, not the order they are used in.
+- **Scope:** click the column title to choose which scopes you see.
+- If a filter or sorting is on, there is a small button in the column title. Click it to turn it off.
+- You can't save a regular expression with a mistake in it. If one takes too long, it is stopped and the text stays as it was.
 
 ## More about Triggernometry
 
