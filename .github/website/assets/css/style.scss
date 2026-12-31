@@ -1,6 +1,6 @@
 ---
 ---
-// Look of the website that GitHub builds from README.md: the standard theme, then dark colors on top.
+// Look of the website: the standard theme, then dark colors on top.
 @import "{{ site.theme }}";
 
 // Always dark, also for visitors whose system is light. The base is GitHub's own dark mode.
