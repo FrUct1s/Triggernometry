@@ -36,7 +36,8 @@ namespace Triggernometry.UI.Forms
         private const int SubsHeaderButtonSize = 16;
         private const int SubsHeaderSideWidth = 20; // button and the space around it
         private const int SubsHeaderTextMargin = 4;
-        private const TextFormatFlags SubsHeaderTextFlags = TextFormatFlags.NoPadding | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix | TextFormatFlags.NoClipping;
+        // Not a const: ExecuteCommand/AddExecuteCommand.cs would need Windows Forms to copy it.
+        private static readonly TextFormatFlags SubsHeaderTextFlags = TextFormatFlags.NoPadding | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix | TextFormatFlags.NoClipping;
 
         /// <summary> Called right after InitializeComponent, so that translation and font also reach the new controls. </summary>
         private void ExtendSubstitutionList()
