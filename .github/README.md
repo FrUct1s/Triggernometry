@@ -32,7 +32,7 @@ Triggernometry reacts to the combat log of Final Fantasy XIV. It can **speak**, 
 > **If Windows blocks the file,** right-click it, choose **Properties** and tick **Unblock**.
 
 <details markdown="1">
-<summary><b>Go back to MnFeN's version</b></summary>
+<summary><picture><img src="https://raw.githubusercontent.com/FrUct1s/Triggernometry/main/Fork/images/click-to-open.svg" height="24" align="absmiddle" alt="Click to open"></picture> <b>Go back to MnFeN's version</b></summary>
 
 Close ACT and put your old `Triggernometry.dll` back. It doesn't know the new options, so substitutions you turned off are used again and regular expressions count as normal text.
 
@@ -55,7 +55,7 @@ Close ACT and put your old `Triggernometry.dll` back. It doesn't know the new op
 Everything else works the same, and **you keep your triggers and settings**.
 
 <details markdown="1">
-<summary><b>PostNamazu and pull requests</b></summary>
+<summary><picture><img src="https://raw.githubusercontent.com/FrUct1s/Triggernometry/main/Fork/images/click-to-open.svg" height="24" align="absmiddle" alt="Click to open"></picture> <b>PostNamazu and pull requests</b></summary>
 
 The `ExecuteCommand` callbacks for PostNamazu work too. Their source code isn't public, so they are copied unchanged from MnFeN's official DLL.
 
@@ -75,7 +75,7 @@ Substitutions replace text before it is spoken or used in a trigger, for example
 </p>
 
 <details markdown="1">
-<summary><b>How to use the list</b></summary>
+<summary><picture><img src="https://raw.githubusercontent.com/FrUct1s/Triggernometry/main/Fork/images/click-to-open.svg" height="24" align="absmiddle" alt="Click to open"></picture> <b>How to use the list</b></summary>
 
 - **On** and **Regex:** click a check box to change it. Click the column title to only show ticked entries, then only unticked ones, then all.
 - **Search for** and **Replace with:** click the column title to sort. This only changes what you see, not the order they are used in.
