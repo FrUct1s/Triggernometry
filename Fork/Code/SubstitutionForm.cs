@@ -31,23 +31,21 @@ namespace Triggernometry.UI.Forms
             tableSubstitution.RowStyles.Add(new RowStyle());
             tableSubstitution.Controls.Add(chkIsRegex, 1, tableSubstitution.RowCount - 1);
             tableSubstitution.ResumeLayout(true);
-            FormClosing += CheckRegexOnClosing;
+            FormClosing += (sender, e) => e.Cancel |= DialogResult == DialogResult.OK && IsRegex && !CheckRegex(this, txtSearchFor.Text);
         }
 
-        private void CheckRegexOnClosing(object sender, FormClosingEventArgs e)
+        /// <summary> Whether a regular expression is valid. If not, a message says what is wrong with it. </summary>
+        internal static bool CheckRegex(Form window, string pattern)
         {
-            if (DialogResult != DialogResult.OK || !chkIsRegex.Checked)
-            {
-                return;
-            }
             try
             {
-                new Regex(txtSearchFor.Text);
+                new Regex(pattern);
+                return true;
             }
             catch (ArgumentException ex)
             {
-                MessageBox.Show(this, ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                e.Cancel = true;
+                MessageBox.Show(window, ex.Message, window.Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
             }
         }
     }

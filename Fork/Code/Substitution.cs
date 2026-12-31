@@ -21,25 +21,22 @@ namespace Triggernometry.Core
             [DefaultValue(false)]
             public bool IsRegex { get; set; }
 
-            private static readonly ConcurrentDictionary<string, Regex> _regexCache = new ConcurrentDictionary<string, Regex>();
+            private static readonly ConcurrentDictionary<string, Regex> regexCache = new ConcurrentDictionary<string, Regex>();
+
+            internal Substitution Copy() => (Substitution)MemberwiseClone();
 
             /// <summary> Called by Replace for everything the official code doesn't know: disabled and regex entries. </summary>
             private string ReplaceExtended(string input)
             {
-                if (!Enabled)
-                {
-                    return input;
-                }
+                if (!Enabled) return input;
                 try
                 {
-                    Regex rx = _regexCache.GetOrAdd(SearchFor,
-                        pattern => new Regex(pattern, RegexOptions.Compiled, TimeSpan.FromMilliseconds(200)));
-                    return rx.Replace(input, ReplaceWith ?? "");
+                    return regexCache.GetOrAdd(SearchFor, pattern => new Regex(pattern, RegexOptions.Compiled, TimeSpan.FromMilliseconds(200)))
+                        .Replace(input, ReplaceWith ?? "");
                 }
                 catch (Exception ex) when (ex is ArgumentException || ex is RegexMatchTimeoutException)
                 {
-                    // Invalid or runaway pattern: keep the original text.
-                    return input;
+                    return input; // invalid or endless pattern: keep the original text
                 }
             }
         }
