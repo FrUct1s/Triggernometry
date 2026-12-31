@@ -31,8 +31,12 @@ Triggernometry reacts to the combat log of Final Fantasy XIV. It can **speak**, 
 > [!TIP]
 > **If Windows blocks the file,** right-click it, choose **Properties** and tick **Unblock**.
 
-> [!WARNING]
-> **To go back to MnFeN's version,** close ACT and put your old `Triggernometry.dll` back. It doesn't know the new options, so substitutions you turned off are used again and regular expressions count as normal text.
+<details markdown="1">
+<summary><b>Go back to MnFeN's version</b></summary>
+
+Close ACT and put your old `Triggernometry.dll` back. It doesn't know the new options, so substitutions you turned off are used again and regular expressions count as normal text.
+
+</details>
 
 > [!NOTE]
 > **AI ([Pair](https://ai-declaration.md/)):** **[FrUct1s](https://github.com/FrUct1s)** and Claude create the code together. Images/Icons are generated. This is only about the changes in this fork, not the original Triggernometry.
@@ -48,9 +52,16 @@ Triggernometry reacts to the combat log of Final Fantasy XIV. It can **speak**, 
 | Language after a restart | always Chinese | **the one you chose** (Chinese until you choose one) |
 | Updates | installs MnFeN's updates by itself | **asks first**, and gets the updates from here |
 
-Everything else works the same, and **you keep your triggers and settings**. The `ExecuteCommand` callbacks for PostNamazu work too. Their source code isn't public, so they are copied unchanged from MnFeN's official DLL.
+Everything else works the same, and **you keep your triggers and settings**.
 
-I also offered the first five to MnFeN, in pull requests **[3](https://github.com/MnFeN/Triggernometry/pull/3)** and **[4](https://github.com/MnFeN/Triggernometry/pull/4)**.
+<details markdown="1">
+<summary><b>PostNamazu and pull requests</b></summary>
+
+The `ExecuteCommand` callbacks for PostNamazu work too. Their source code isn't public, so they are copied unchanged from MnFeN's official DLL.
+
+I also offered the first five changes in the table to MnFeN, in pull requests **[3](https://github.com/MnFeN/Triggernometry/pull/3)** and **[4](https://github.com/MnFeN/Triggernometry/pull/4)**.
+
+</details>
 
 ### Regular expressions in substitutions
 
@@ -63,11 +74,16 @@ Substitutions replace text before it is spoken or used in a trigger, for example
   <img src="https://raw.githubusercontent.com/FrUct1s/Triggernometry/main/Fork/images/edit.png" width="480" alt="Editing a substitution, with a check box for regular expressions">
 </p>
 
+<details markdown="1">
+<summary><b>How to use the list</b></summary>
+
 - **On** and **Regex:** click a check box to change it. Click the column title to only show ticked entries, then only unticked ones, then all.
 - **Search for** and **Replace with:** click the column title to sort. This only changes what you see, not the order they are used in.
 - **Scope:** click the column title to choose which scopes you see.
 - If a filter or sorting is on, there is a small button in the column title. Click it to turn it off.
 - You can't save a regular expression with a mistake in it. If one takes too long, it is stopped and the text stays as it was.
+
+</details>
 
 ## More about Triggernometry
 
