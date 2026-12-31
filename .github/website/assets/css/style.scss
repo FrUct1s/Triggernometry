@@ -1,6 +1,6 @@
 ---
 ---
-// Look of the website that GitHub builds from README.md: the standard theme, then dark colors on top.
+// Look of the website: the standard theme, then dark colors on top.
 @import "{{ site.theme }}";
 
 // Always dark, also for visitors whose system is light. The base is GitHub's own dark mode.
@@ -27,6 +27,13 @@ body, .markdown-body { color: #d6dde6; background-color: #0d1117; }
   .tip { --c: #3fb950; }
   .important { --c: #ab7df8; }
   .warning { --c: #d29922; }
+
+  // Click-to-open sections.
+  details { margin-bottom: 16px; padding: 8px 16px; background-color: #151b23; border: 1px solid #3d444d; border-radius: 6px; }
+  details[open] > summary { margin-bottom: 12px; }
+  details > :last-child { margin-bottom: 0; }
+  summary { color: #8ecbff; cursor: pointer; }
+  summary b { color: inherit; }
 
   // The theme puts a white box behind pictures and tables.
   img { background-color: transparent; }

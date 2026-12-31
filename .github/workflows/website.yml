@@ -1,0 +1,36 @@
+# Builds https://fruct1s.github.io/Triggernometry/ from .github/README.md and the files in
+# .github/website, whenever one of them changes on the main branch.
+# In the repository's settings, Pages > Source has to be "GitHub Actions".
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/README.md, ".github/website/**", .github/workflows/website.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write # publish the website
+
+concurrency: website
+
+jobs:
+  publish:
+    # Only main is what everyone gets.
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      # The website builder needs everything in one folder.
+      - run: cp .github/README.md .github/website/
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: .github/website
+      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/deploy-pages@v5
+        id: publish
