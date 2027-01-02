@@ -39,7 +39,7 @@ Close ACT and put your old `Triggernometry.dll` back. It doesn't know the new op
 </details>
 
 > [!NOTE]
-> **AI ([Copilot](https://ai-declaration.md/)):** Claude writes most of the code, and **[FrUct1s](https://github.com/FrUct1s)** plans, reviews and tests. Images/Icons are generated. This is only about the changes in this fork, not the original Triggernometry.
+> **AI ([Copilot](https://ai-declaration.md/)):** **[FrUct1s](https://github.com/FrUct1s)** and Claude create the code together. Images/Icons are generated. This is only about the changes in this fork, not the original Triggernometry.
 
 ## What is different from MnFeN's version
 

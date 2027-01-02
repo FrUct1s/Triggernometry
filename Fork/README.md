@@ -1,6 +1,6 @@
 # How this fork is kept apart from the official code
 
-AI (Copilot): Claude writes most of the code, and FrUct1s plans, reviews and tests. Images/Icons are generated.
+AI (Copilot): FrUct1s and Claude create the code together. Images/Icons are generated.
 
 Everything of this fork is in files that the official version doesn't have:
 
